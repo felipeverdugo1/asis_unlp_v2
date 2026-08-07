@@ -23,7 +23,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           push: true
-          tags: ghcr.io/felipeverdugo1/asis_unlp_v2/app:latest
+          tags: ghcr.io/felipeverdugo1/asis_unlp_v2:latest
 
 
           
