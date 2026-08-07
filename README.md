@@ -1,19 +1,24 @@
-# Grupo 5
-## Matias Cipriano - Joaquin Grosso - Felipe Verdugo
-# Proyecto de aplicacion ASIS_UNLP
+# Proyecto 
 
-Aplicacion que permite el analisis de encuestas y armado de reportes.
+Aplicación web completa (Angular + Java/Jersey + MySQL) integrada y desplegada mediante Docker y Docker Compose.
 
-Para acceder a la version productiva puede hacerlo en: https://grupo5.jyaa-ci.linti.unlp.edu.ar/asis_unlp/
+---
 
-# Filtros
-Para la definicion de los filtros posibles a aplicar para la generacion de reportes se siguio la linea de la definicion de algunas etiquetas especificas y que no se generen dinamicamente (lo ideal), por una cuestion de tiempos de entrega.
+## 🛠️ Arquitectura
 
-## Etiquetas o campos del Filtro
-- edad: rango
-- genero: lista (mujer cis, mujer trans-travesti, varón cis, varon trans-masculinidad trans, no binarie, otra identidad-ninguna de las anteriores)
-- barrio: barrio a seleccionar
-- acceso_salud: si o no
-- acceso_agua: si o no
-- material_vivienda: lista (ladrillo, madera, chapa, mixto, otros)# asis_unlp
-# asis_unlp
+La aplicación utiliza **Docker Multi-Stage Build** para empaquetar todo en una única imagen:
+
+1. **Frontend (Node 22):** Compila Angular.
+2. **Backend (Maven / Java 21):** Inyecta el frontend compilado y genera el paquete `.war`.
+3. **Servidor (Tomcat 11):** Despliega el `.war` con el Frontend y la API REST en el puerto `8080`.
+4. **Base de Datos:** MySQL 8.0 en un contenedor independiente en el puerto `3306`.
+
+---
+
+## 🚀 Despliegue Rápido
+
+### 1. Iniciar los servicios
+Desde la raíz del repositorio, ejecuta:
+
+```bash
+docker compose -f docker-compose/docker-compose.yml up --build -d
