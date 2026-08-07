@@ -60,8 +60,8 @@
             <property name="jakarta.persistence.jdbc.password" value="admin"/>
             <property name="hibernate.hbm2ddl.auto" value="update"/>
             <!-- Mostrar SQL -->
-            <property name="hibernate.show_sql" value="false"/>
-            <property name="hibernate.format_sql" value="false"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
 
 
         </properties>
