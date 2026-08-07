@@ -1,0 +1,71 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">    
+    <div class="form-group">
+      <label class="form-label">Edad mínima:</label>
+      <input class="form-input" type="number" formControlName="edadMin" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Edad máxima:</label>
+      <input class="form-input" type="number" formControlName="edadMax" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Género:</label>
+      <div class="checkbox-group" *ngFor="let g of generos">
+        <div class="checkbox-item">
+            <input type="checkbox" [value]="g" [checked]="generoSeleccionado.includes(g)" (change)="toggleGenero(g, $event)" />
+            <label>{{ g }}</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Barrio:</label>
+      <select class="form-dropdown" formControlName="barrio">
+        <option [value]="null">- Ignorar -</option>
+        <option *ngFor="let b of barrios | async" [value]="b.id" [selected]="filtroActual?.barrio === b.id">{{ b.nombre }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Acceso a Salud:</label>
+      <select class="form-dropdown" formControlName="acceso_salud">
+        <option [ngValue]="null">- Ignorar -</option>
+        <option [ngValue]="true">Sí</option>
+        <option [ngValue]="false">No</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Acceso a Agua:</label>
+      <select class="form-dropdown" formControlName="acceso_agua">
+        <option [ngValue]="null">- Ignorar -</option>
+        <option [ngValue]="true">Sí</option>
+        <option [ngValue]="false">No</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Material de vivienda:</label>
+      <div class="checkbox-group" *ngFor="let m of materiales">
+        <input type="checkbox" [value]="m" [checked]="materialSeleccionado.includes(m)" (change)="toggleMaterial(m, $event)" /> 
+        <label>{{ m }}</label>
+      </div>
+    </div>
+
+
+      <div class="form-actions">
+        <button class="btn btn-create" type="submit">Generar Reporte</button>
+        <button type="button" class="btn btn-func" (click)="openSaveDialog()" [disabled]="guardando">
+          {{ guardando ? 'Guardando...' : 'Guardar Filtro' }}
+        </button>
+      </div>
+    </form>
+
+
+@if (showSaveDialog) {
+  <app-filename-input-dialog
+    (saved)="onSaveWithName($event)"
+    (closed)="showSaveDialog = false">
+  </app-filename-input-dialog>
+}
